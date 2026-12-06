@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpiryAlert | Smart Expiry Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>📦 ExpiryAlert</h2>
+        <p class="tagline">Smart Inventory Manager</p>
+
+        <nav>
+            <a href="#dashboard" class="active">🏠 Dashboard</a>
+            <a href="#inventory">📋 Inventory</a>
+            <a href="#add-product">➕ Add Product</a>
+            <a href="#alerts">🔔 Expiry Alerts</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>ExpiryAlert v1.0</p>
+            <small>Manage smarter. Waste less.</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome! Manage your product expiry records.</p>
+            </div>
+            <div class="today" id="today"></div>
+        </header>
+
+        <section id="dashboard">
+            <h2>Overview</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Products</span>
+                    <h2 id="totalCount">0</h2>
+                    <p>Products in inventory</p>
+                </div>
+
+                <div class="stat-card warning">
+                    <span>Expiring Soon</span>
+                    <h2 id="soonCount">0</h2>
+                    <p>Within the next 7 days</p>
+                </div>
+
+                <div class="stat-card danger">
+                    <span>Expired Products</span>
+                    <h2 id="expiredCount">0</h2>
+                    <p>Past expiry date</p>
+                </div>
+
+                <div class="stat-card safe">
+                    <span>Safe Products</span>
+                    <h2 id="safeCount">0</h2>
+                    <p>More than 7 days remaining</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="add-product">
+            <div class="section-heading">
+                <div>
+                    <h2 id="formTitle">Add New Product</h2>
+                    <p>Enter your product details below.</p>
+                </div>
+            </div>
+
+            <form id="productForm">
+                <input type="hidden" id="editId">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="productName">Product Name *</label>
+                        <input type="text" id="productName"
+                               placeholder="Example: Milk" required maxlength="80">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option>Food</option>
+                            <option>Beverages</option>
+                            <option>Medicine</option>
+                            <option>Cosmetics</option>
+                            <option>Groceries</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity *</label>
+                        <input type="number" id="quantity"
+                               min="1" step="1" placeholder="Enter quantity" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expiryDate">Expiry Date *</label>
+                        <input type="date" id="expiryDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Storage Location</label>
+                        <input type="text" id="location"
+                               placeholder="Example: Shelf A">
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="primary-btn" id="submitBtn">
+                        + Add Product
+                    </button>
+                    <button type="button" class="secondary-btn"
+                            id="cancelEdit" hidden>
+                        Cancel Edit
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel" id="inventory">
+            <div class="section-heading">
+                <div>
+                    <h2>Product Inventory</h2>
+                    <p>View and manage all your products.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input type="search" id="searchInput"
+                       placeholder="🔍 Search products...">
+
+                <select id="filterStatus">
+                    <option value="all">All Products</option>
+                    <option value="expired">Expired</option>
+                    <option value="soon">Expiring Soon</option>
+                    <option value="safe">Safe</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTable">
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" class="empty-message">
+                No products found. Add your first product!
+            </p>
+        </section>
+
+        <section class="panel" id="alerts">
+            <h2>🔔 Expiry Alerts</h2>
+            <p>Products that need your attention.</p>
+            <div id="alertList" class="alert-list"></div>
+        </section>
+
+        <footer>
+            <p>© 2026 ExpiryAlert | Smart Product Expiry Tracker</p>
+            <small>Built with HTML, CSS and JavaScript</small>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
